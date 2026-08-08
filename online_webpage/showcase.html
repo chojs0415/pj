@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="전시 부스를 미리 만나보세요 — 튜토리얼로 감을 잡거나, 바로 체험해보세요.">
+  <title>체험하러 가기 — 악보의 재정의</title>
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAV ═══════════════════════════ -->
+<nav id="nav" class="scrolled">
+  <div class="nav-inner">
+    <a href="landing.html" class="nav-logo">
+      <span class="nav-logo-icon">♩</span>
+      <span class="nav-logo-text">악보의 재정의</span>
+    </a>
+
+    <div class="nav-links" id="nav-links">
+      <a href="landing.html" class="nav-link">← 소개로 돌아가기</a>
+      <a href="index.html" class="nav-cta">지금 체험하기 →</a>
+    </div>
+
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="메뉴 열기" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════ SHOWCASE (전시 부스 사진 + 핫스팟) ══ -->
+<section id="showcase" class="section" style="padding-top: 140px;">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-eyebrow">전시 부스 미리보기</p>
+      <h2 class="section-title">직접 만나보세요</h2>
+      <p class="section-desc">
+        왼쪽에서 튜토리얼로 감을 잡고, 오른쪽에서 직접 촬영하고 연주해보세요.
+      </p>
+    </div>
+
+    <div class="showcase-photo-wrap">
+      <div class="showcase-photo" id="showcase-photo">
+        <img src="assets/showroom.png" alt="전시 부스 쇼룸"
+             onerror="this.style.display='none'; this.closest('.showcase-photo').classList.add('photo-missing')">
+        <div class="showcase-photo-placeholder-label">
+          쇼룸 사진 자리 — <code>online_webpage/assets/showroom.png</code>로 교체하면 자동으로 표시됩니다
+        </div>
+      </div>
+
+      <a class="showcase-hotspot" style="left: 24%; top: 62%;" href="index.html">
+        <span class="showcase-hotspot-dot"></span>
+        <span class="showcase-hotspot-tip">튜토리얼 <span class="showcase-hotspot-arrow">›</span></span>
+      </a>
+
+      <a class="showcase-hotspot" style="left: 86%; top: 58%;" href="index.html?screen=convert">
+        <span class="showcase-hotspot-dot"></span>
+        <span class="showcase-hotspot-tip">체험 <span class="showcase-hotspot-arrow">›</span></span>
+      </a>
+    </div>
+    <p class="showcase-hint">사진 위 점에 마우스를 올려보세요</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SCRIPTS ═══════════════════════════ -->
+<script>
+(function () {
+  var hamburger = document.getElementById('nav-hamburger');
+  var navLinks  = document.getElementById('nav-links');
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', function () {
+      var isOpen = navLinks.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
