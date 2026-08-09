@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>악보의 재정의 — 직관적인 악보 기호</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">♩</span>
+        <span class="logo-text">악보의 재정의</span>
+      </div>
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-screen="tutorial">📖 튜토리얼</button>
+        <button class="nav-tab"        data-screen="convert">📷 악보 변환</button>
+        <button class="nav-tab"        data-screen="play">🎹 연주하기</button>
+        <button class="nav-tab"        data-screen="library">📁 내 악보함</button>
+      </nav>
+      <div id="auth-area" class="auth-area"></div>
+    </div>
+  </header>
+
+  <main class="app-main">
+  <div class="screens-wrapper">
+
+    <!-- ══ 튜토리얼 — 태블릿1 대기열 온보딩용. 화면을 위(악보)/아래(피아노) 절반으로
+         나눠 그 두 가지에만 집중시킨다(단순함이 최우선). ══ -->
+    <section class="screen active" id="screen-tutorial">
+      <div class="screen-content">
+
+        <div class="tut-topbar">
+          <span class="tut-chip" id="tut-page-chip"></span>
+          <span class="tut-caption" id="tut-caption"></span>
+          <div class="tut-dots" id="tut-dots"></div>
+        </div>
+
+        <div class="tut-split" id="tut-page-frame">
+          <div class="tut-split-top" id="tut-split-top"></div>
+          <div class="tut-split-bottom" id="tut-split-bottom"></div>
+        </div>
+
+        <div class="tut-nav">
+          <button class="btn-secondary" id="tut-prev">← 이전</button>
+          <button class="btn-primary" id="tut-next">다음 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 악보 변환 ══ -->
+    <section class="screen" id="screen-convert">
+      <!-- 전시 부스 대비: 조명 탓에 실시간 인식이 꼬일 때 진행요원만 쓰는 대체 버튼(관람객 눈에 안 띔) -->
+      <button class="cheat-fallback-btn" id="btn-cheat-fallback" title="대체 결과 표시">🎹</button>
+      <div class="screen-content">
+        <div class="section-header">
+          <h2>악보 변환</h2>
+          <p>기존 오선지 악보를 커스텀 악보로 변환합니다</p>
+        </div>
+
+        <div class="convert-layout pre-select" id="convert-layout">
+          <div class="convert-input panel">
+            <div class="input-section">
+              <h3>📄 샘플 악보 선택</h3>
+              <p class="hint">악보가 없다면 샘플을 클릭해보세요</p>
+              <div class="sample-grid" id="sample-grid"></div>
+            </div>
+
+            <div class="input-divider"><span>또는</span></div>
+
+            <div class="input-section">
+              <h3>📂 내 악보 업로드</h3>
+              <div class="model-row">
+                <label for="model-select">인식 모델</label>
+                <select id="model-select" class="model-select">
+                  <option value="andromr">Andromr</option>
+                  <option value="custom">커스텀 모델</option>
+                </select>
+                <span class="server-dot" id="server-dot" title="서버 연결 상태"></span>
+              </div>
+              <div class="drop-zone" id="drop-zone">
+                <div class="drop-icon">🎼</div>
+                <p>악보 이미지를 드래그하거나</p>
+                <div class="upload-btn-row">
+                  <button class="btn-secondary" id="btn-file-pick">📂 파일 선택</button>
+                  <button class="btn-secondary" id="btn-camera-open">📷 촬영하기</button>
+                </div>
+                <input type="file" id="file-input" accept="image/*" hidden>
+                <p class="hint">JPG, PNG · 최대 10MB</p>
+              </div>
+
+              <div class="camera-capture hidden" id="camera-capture">
+                <!-- flutter GuidedCameraScreen 구조 그대로 이식: 오선 1개/대보표 토글 + 뷰파인더 가이드 -->
+                <div class="camera-mode-chips" id="camera-mode-chips">
+                  <button class="camera-mode-chip" data-grand="0">오선 1개</button>
+                  <button class="camera-mode-chip active" data-grand="1">대보표(2개)</button>
+                </div>
+                <div class="camera-video-wrap">
+                  <video id="camera-video" autoplay playsinline muted></video>
+                  <canvas id="camera-guide-canvas"></canvas>
+                  <div class="camera-guide-hint" id="camera-guide-hint">대보표(높은음자리+낮은음자리)를 박스 안에 맞춰주세요</div>
+                </div>
+                <div class="camera-controls">
+                  <button class="btn-secondary" id="btn-camera-cancel">취소</button>
+                  <button class="btn-primary btn-shutter" id="btn-camera-shutter">📸 촬영</button>
+                </div>
+                <p class="camera-error hidden" id="camera-error"></p>
+              </div>
+              <canvas id="camera-canvas" hidden></canvas>
+
+              <p class="demo-notice" id="demo-notice">ℹ️ <code>python server.py</code> 실행 후 업로드하면 실제 OMR 변환됩니다</p>
+            </div>
+          </div>
+
+          <div class="convert-output panel">
+            <div class="omr-coming-soon" id="omr-status-bar">
+              <span class="omr-badge" id="omr-badge">⏳ 서버 확인 중</span>
+              <span id="omr-status-msg">python server.py 를 실행하면 실제 OMR이 동작합니다</span>
+            </div>
+            <div class="output-placeholder" id="output-placeholder">
+              <div class="placeholder-icon">🎵</div>
+              <p>왼쪽에서 악보를 선택하거나 업로드하세요</p>
+            </div>
+
+            <div class="output-loading hidden" id="output-loading">
+              <div class="loading-icon">🤖</div>
+              <div class="loading-steps">
+                <div class="loading-step">🔍 음표 감지 중...</div>
+                <div class="loading-step">📊 박자 분석 중...</div>
+                <div class="loading-step">🎨 커스텀 악보 생성 중...</div>
+              </div>
+              <div class="loading-progress-track">
+                <div class="progress-bar" id="progress-bar"></div>
+              </div>
+            </div>
+
+            <div class="output-result hidden" id="output-result">
+              <div class="result-header">
+                <h3 id="result-title">변환 결과</h3>
+                <div class="result-meta">
+                  <span id="result-note-count"></span>
+                  <span id="result-tempo"></span>
+                </div>
+              </div>
+              <div class="notation-nav-wrap">
+                <button class="notation-nav-btn" id="convert-notation-prev" disabled>&#8249;</button>
+                <div class="notation-container scrollable" id="convert-notation"></div>
+                <button class="notation-nav-btn" id="convert-notation-next">&#8250;</button>
+              </div>
+              <div class="result-save">
+                <input type="text" id="save-title-input" class="title-input" placeholder="악보 제목 입력...">
+                <button class="btn-primary" id="btn-save-notation">💾 저장하기</button>
+                <button class="btn-secondary hidden" id="btn-show-qr">📱 QR로 가져가기</button>
+              </div>
+              <div class="qr-panel hidden" id="qr-panel">
+                <img id="qr-img" alt="QR 코드" width="180" height="180">
+                <p>스마트폰으로 스캔하면 방금 만든 나만의 악보를 폰에서 그대로 볼 수 있어요</p>
+              </div>
+              <div class="result-nav-actions">
+                <button class="btn-secondary" id="btn-back-to-select">← 돌아가기</button>
+                <button class="btn-primary" id="btn-play-result">🎹 체험하기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 연주하기 ══ -->
+    <section class="screen" id="screen-play">
+      <div class="screen-content">
+        <div class="section-header">
+          <h2>연주하기</h2>
+          <p>① ▶ 로 먼저 들어보고 → ② Wait Mode로 직접 연주해보세요. 정확한 건반을 눌러야 다음 음으로 넘어갑니다.</p>
+        </div>
+
+        <div class="play-layout">
+
+          <!-- 사이드바: 악보 목록 -->
+          <div class="play-sidebar panel">
+            <h3>악보 선택</h3>
+            <div class="notation-select-list" id="notation-select-list">
+              <div class="empty-state">저장된 악보가 없습니다.<br>
+                <button class="link-btn" data-nav="convert">악보 변환</button>에서 먼저 변환해보세요!
+              </div>
+            </div>
+          </div>
+
+          <!-- 메인 -->
+          <div class="play-main">
+            <div class="play-notation-header">
+              <h3 id="play-notation-title" class="notation-title">—</h3>
+              <div class="playback-controls">
+                <button class="ctrl-btn" id="btn-prev-note" title="이전 음">⏮</button>
+                <button class="ctrl-btn ctrl-primary" id="btn-auto-play" title="① 미리듣기 — 전자 피아노로 곡 전체 자동 연주">▶</button>
+                <button class="ctrl-btn" id="btn-next-note" title="다음 음">⏭</button>
+                <button class="ctrl-btn" id="btn-reset" title="처음으로">⏹</button>
+                <div class="tempo-control">
+                  <label for="tempo-slider">빠르기</label>
+                  <input type="range" id="tempo-slider" min="40" max="180" value="90" step="5">
+                  <span id="tempo-display">90 BPM</span>
+                </div>
+                <label class="toggle-label accompaniment-toggle" id="accompaniment-toggle-wrap" title="켜면 ▶ 재생이 왼손(베이스)만 자체 템포로 연주 — 오른손은 직접 Wait Mode로 연주">
+                  <input type="checkbox" id="toggle-accompaniment">🎼 반주 모드 (왼손 자동)
+                </label>
+              </div>
+            </div>
+
+            <div class="stage-badges">
+              <span class="stage-badge">① 미리듣기 — ▶ 버튼을 누르면 피아노가 곡을 먼저 들려줘요</span>
+              <span class="stage-badge stage-badge-primary">② Wait Mode — 정확한 건반을 눌러야 다음 음으로 넘어가요</span>
+            </div>
+
+            <!-- 악보 표시 -->
+            <div class="notation-nav-wrap">
+              <button class="notation-nav-btn" id="play-notation-prev" disabled>&#8249;</button>
+              <div class="notation-container scrollable tall" id="play-notation"></div>
+              <button class="notation-nav-btn" id="play-notation-next">&#8250;</button>
+            </div>
+
+            <!-- 카운트다운 바 (박자 대기) -->
+            <div class="countdown-wrap" id="countdown-wrap" style="display:none">
+              <div class="countdown-track">
+                <div class="countdown-bar" id="countdown-bar"></div>
+              </div>
+              <span class="countdown-label">다음 음까지 대기 중...</span>
+            </div>
+
+            <!-- 피아노 -->
+            <div class="piano-section panel">
+              <div class="piano-controls">
+                <label class="toggle-label">
+                  <input type="checkbox" id="toggle-note-names" checked>음이름 표시
+                </label>
+                <span class="piano-hint">키보드: <kbd>A</kbd>~<kbd>J</kbd> (도~시) | <kbd>W</kbd><kbd>E</kbd><kbd>T</kbd><kbd>Y</kbd><kbd>U</kbd> (반음)</span>
+              </div>
+
+              <!-- 전자 피아노(MIDI) 연동 -->
+              <div class="midi-controls" id="midi-controls">
+                <button class="btn-secondary btn-sm" id="btn-midi-connect">🎹 전자 피아노 연결</button>
+                <span class="server-dot" id="midi-dot" title="MIDI 연결 상태"></span>
+                <select id="midi-input-select" class="model-select hidden"></select>
+                <select id="midi-output-select" class="model-select hidden"></select>
+                <span class="midi-status" id="midi-status"></span>
+              </div>
+
+              <!-- 옥타브 내비게이션 -->
+              <div class="octave-nav">
+                <button class="octave-btn" id="btn-octave-down">◀</button>
+                <span id="octave-label">C3 ~ B4 영역</span>
+                <button class="octave-btn" id="btn-octave-up">▶</button>
+                <span class="octave-hint">88건반 중 현재 보이는 범위</span>
+              </div>
+
+              <div class="piano-wrapper" id="piano-wrapper">
+                <div class="piano" id="piano"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 내 악보함 ══ -->
+    <section class="screen" id="screen-library">
+      <div class="screen-content">
+        <div class="section-header">
+          <h2>내 악보함</h2>
+          <p>저장된 커스텀 악보 모음입니다</p>
+        </div>
+        <div class="library-grid" id="library-grid">
+          <div class="empty-state">저장된 악보가 없습니다.<br>
+            <button class="link-btn" data-nav="convert">악보 변환</button>으로 첫 악보를 만들어보세요!
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.screens-wrapper -->
+  </main>
+
+  <!-- 우측 섹션 인디케이터 -->
+  <nav class="page-dots" id="page-dots">
+    <button class="page-dot active" data-screen="tutorial" title="튜토리얼"></button>
+    <button class="page-dot" data-screen="convert" title="악보 변환"></button>
+    <button class="page-dot" data-screen="play" title="연주하기"></button>
+    <button class="page-dot" data-screen="library" title="내 악보함"></button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

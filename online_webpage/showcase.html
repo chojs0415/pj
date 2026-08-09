@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="전시 부스를 미리 만나보세요 — 튜토리얼로 감을 잡거나, 바로 체험해보세요.">
+  <title>체험하러 가기 — 악보의 재정의</title>
+  <link rel="stylesheet" href="landing.css">
+  <style>
+    /* 오른쪽 끝(94%)에 있는 "처음으로" 핫스팟은 말풍선이 화면 밖으로 넘치지 않도록
+       반대 방향(점 오른쪽 → 말풍선 왼쪽)으로 뒤집는다. */
+    .showcase-hotspot-reverse { flex-direction: row-reverse; }
+    .showcase-hotspot-reverse .showcase-hotspot-tip { transform: translateX(6px); }
+    .showcase-hotspot-reverse:hover .showcase-hotspot-tip,
+    .showcase-hotspot-reverse:focus-visible .showcase-hotspot-tip { transform: translateX(0); }
+
+    /* 이 페이지는 사진이 화면 전체를 덮는 풀스크린 레이아웃 — 헤더 텍스트/여백 없이 */
+    html, body { height: 100%; }
+    body { overflow: hidden; }
+    #showcase-full {
+      position: fixed;
+      inset: 0;
+    }
+    #showcase-full .showcase-photo-wrap,
+    #showcase-full .showcase-photo {
+      position: absolute;
+      inset: 0;
+      width: auto;
+      height: auto;
+      max-width: none;
+      aspect-ratio: auto;
+      border-radius: 0;
+      border: none;
+    }
+    #showcase-full .showcase-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      margin: 0;
+      padding: 6px 16px;
+      background: rgba(20,25,35,0.55);
+      color: #fff;
+      border-radius: 999px;
+      font-size: 12.5px;
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ SHOWCASE (사진이 화면 전체를 덮음) ══ -->
+<div id="showcase-full">
+  <div class="showcase-photo-wrap">
+    <div class="showcase-photo" id="showcase-photo">
+      <img src="assets/showroom.png" alt="전시 부스 쇼룸"
+           onerror="this.style.display='none'; this.closest('.showcase-photo').classList.add('photo-missing')">
+      <div class="showcase-photo-placeholder-label">
+        쇼룸 사진 자리 — <code>online_webpage/assets/showroom.png</code>로 교체하면 자동으로 표시됩니다
+      </div>
+    </div>
+
+    <a class="showcase-hotspot" style="left: 24%; top: 62%;" href="index.html">
+      <span class="showcase-hotspot-dot"></span>
+      <span class="showcase-hotspot-tip">튜토리얼 <span class="showcase-hotspot-arrow">›</span></span>
+    </a>
+
+    <a class="showcase-hotspot" style="left: 86%; top: 58%;" href="index.html?screen=convert">
+      <span class="showcase-hotspot-dot"></span>
+      <span class="showcase-hotspot-tip">체험 <span class="showcase-hotspot-arrow">›</span></span>
+    </a>
+  </div>
+    <a class="showcase-hotspot showcase-hotspot-reverse" style="left: 94%; top: 8%;" href="landing.html">
+      <span class="showcase-hotspot-dot"></span>
+      <span class="showcase-hotspot-tip"><span class="showcase-hotspot-arrow">‹</span> 처음으로</span>
+    </a>
+  </div>
+  <p class="showcase-hint">사진 위 점에 마우스를 올려보세요</p>
+</div>
+
+</body>
+</html>

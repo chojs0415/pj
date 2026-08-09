@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="악보를 카메라 한 장으로. AI가 오선지를 직관적인 커스텀 악보로 변환해 드립니다. 3가지 규칙만 알면 누구나 10분 안에 연주 가능.">
+  <title>악보의 재정의 — 직관적인 악보 기호</title>
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+<!-- ═══════════════════════ PROJECT CARD (작품 소개 카드) — 페이지 맨 처음 ══ -->
+<section id="project-card-section" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-eyebrow">작품 소개</p>
+      <h2 class="section-title">작품 소개 카드</h2>
+      <p class="section-desc">내용은 준비되는 대로 채워질 예정입니다 — 지금은 자리만 잡아둔 상태입니다.</p>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top">
+        <span class="project-card-badge">1기</span>
+      </div>
+
+      <p class="project-card-title">[작품 소개 및 학생 프로필 — 자리만 비워둔 상태입니다]</p>
+      <p class="project-card-org">🏫 [소속 / 팀명]</p>
+
+      <div class="project-card-block">
+        <p class="project-card-label">| 만든 사람들</p>
+        <div class="project-card-members">
+          <div class="member-slot">
+            <div class="member-avatar"></div>
+            <div class="member-lines">
+              <span class="member-line member-line-name"></span>
+              <span class="member-line member-line-dept"></span>
+            </div>
+            <div class="member-sns">
+              <a class="sns-dot" href="#" aria-label="SNS 링크"></a>
+              <a class="sns-dot" href="#" aria-label="SNS 링크"></a>
+            </div>
+          </div>
+          <div class="member-slot">
+            <div class="member-avatar"></div>
+            <div class="member-lines">
+              <span class="member-line member-line-name"></span>
+              <span class="member-line member-line-dept"></span>
+            </div>
+            <div class="member-sns">
+              <a class="sns-dot" href="#" aria-label="SNS 링크"></a>
+              <a class="sns-dot" href="#" aria-label="SNS 링크"></a>
+            </div>
+          </div>
+          <div class="member-slot">
+            <div class="member-avatar"></div>
+            <div class="member-lines">
+              <span class="member-line member-line-name"></span>
+              <span class="member-line member-line-dept"></span>
+            </div>
+            <div class="member-sns">
+              <a class="sns-dot" href="#" aria-label="SNS 링크"></a>
+              <a class="sns-dot" href="#" aria-label="SNS 링크"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card-block">
+        <p class="project-card-label">| 핵심 아이디어</p>
+        <p class="project-card-idea">테스트입니다</p>
+      </div>
+
+      <a class="project-card-cta" href="showcase.html">🎹 체험하러 가기</a>
+
+      <div class="project-card-links">
+        <a class="project-card-link" href="#">📥 TEST2</a>
+        <a class="project-card-link" href="#">▶ TEST2</a>
+        <a class="project-card-link" href="#">🔗 TEST2</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════ FOOTER (라이선스 표시만 유지) ══════ -->
+<footer id="footer">
+  <div class="footer-bottom">
+    <span>© 2025 악보의 재정의. All rights reserved.</span>
+    <!-- CCA 3.0 Attribution — 라이선스 준수 필수 -->
+    <span>
+      Design: <a href="https://html5up.net" target="_blank" rel="noopener">HTML5UP</a>
+      (Spectral, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CCA 3.0</a>)
+    </span>
+  </div>
+</footer>
+
+<!-- ═══════════════════════ SCRIPTS ═══════════════════════════ -->
+<script>
+(function () {
+  // ── 색상 상수 ──────────────────────────────────────────────────
+  const BEAT_COLORS = {
+    1: '#0076CE',
+    2: '#5BB8F5',
+    3: '#A8D5F5',
+    4: '#D0EBFA',
+  };
+
+  // ── Hero preview strip — 반짝반짝 첫 소절 ─────────────────────
+  const PREVIEW_NOTES = [
+    { note: 'C', beat: 1, width: 56 },
+    { note: 'C', beat: 2, width: 56 },
+    { note: 'G', beat: 3, width: 56 },
+    { note: 'G', beat: 4, width: 56 },
+    { note: 'A', beat: 1, width: 56 },
+    { note: 'A', beat: 2, width: 56 },
+    { note: 'G', beat: 3, width: 80 },
+  ];
+
+  const strip = document.getElementById('hero-preview-strip');
+  if (strip) {
+    PREVIEW_NOTES.forEach(function (n, i) {
+      const cell = document.createElement('div');
+      cell.className = 'preview-cell';
+      cell.style.cssText =
+        'width:' + n.width + 'px;' +
+        'border-color:' + BEAT_COLORS[n.beat] + ';' +
+        'background:' + BEAT_COLORS[n.beat] + '22;' +
+        'transition-delay:' + (i * 0.06) + 's';
+      cell.innerHTML = '<span class="cell-note">' + n.note + '</span>';
+      strip.appendChild(cell);
+    });
+  }
+
+  // ── Scroll-reveal ──────────────────────────────────────────────
+  var revealEls = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+  revealEls.forEach(function (el) { observer.observe(el); });
+
+  // ── 부드러운 앵커 스크롤 (nav 오프셋 보정) ─────────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      var top = target.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
