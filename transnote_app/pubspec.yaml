@@ -39,6 +39,10 @@ dependencies:
   # 채널을 짜지 않고 image_picker에 위임).
   image_picker: ^1.1.2
 
+  # 촬영 화면에 가이드선(1줄/2줄 프레임)을 겹쳐 그리려면 OS 카메라 앱을 그대로 띄우는
+  # image_picker로는 안 되고 직접 프리뷰를 그려야 해서 추가 (camera_capture_screen.dart).
+  camera: ^0.11.0+2
+
   # server.py의 /api/recognize 호출용 (OMR 인식 서버 연동).
   http: ^1.2.2
 
