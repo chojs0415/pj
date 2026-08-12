@@ -1,0 +1,17 @@
+# Flutter / Dart — TransNote 앱(transnote_app/) 전용. 저장소 루트의 다른 Flutter
+# 프로젝트(musicscore_flutter)와는 독립적인 하위 프로젝트라 여기 따로 둔다.
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+*.g.dart
+android/.gradle/
+android/local.properties
+android/**/gradle-wrapper.jar
+ios/Pods/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/.symlinks/
+web/flutter_service_worker.js
